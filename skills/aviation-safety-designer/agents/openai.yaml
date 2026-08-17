@@ -1,0 +1,6 @@
+interface:
+  display_name: "Aviation Safety Designer"
+  short_description: "Create controlled aviation safety cards and posters"
+  default_prompt: "Use $aviation-safety-designer to guide me through a new or revised safety design."
+policy:
+  allow_implicit_invocation: true

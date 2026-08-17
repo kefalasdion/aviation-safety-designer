@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "organisation-profile.schema.json",
+  "title": "Aviation Safety Designer organisation profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "organisation_id",
+    "name",
+    "languages",
+    "brand_assets",
+    "brand_preferences",
+    "document_numbering",
+    "review_roles"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "enum": [1]
+    },
+    "organisation_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "brand_assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "role",
+          "original_filename",
+          "media_type",
+          "sha256",
+          "stored_path",
+          "supplied_at",
+          "rights_status",
+          "approval_status",
+          "figma_component_node_ids"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "original-logo",
+              "brand-guide",
+              "font-reference",
+              "other-brand-reference"
+            ]
+          },
+          "original_filename": {
+            "type": "string"
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "stored_path": {
+            "type": "string"
+          },
+          "supplied_at": {
+            "type": "string"
+          },
+          "rights_status": {
+            "type": "string"
+          },
+          "approval_status": {
+            "type": "string",
+            "enum": [
+              "original-preserved",
+              "approved-for-figma",
+              "rejected"
+            ]
+          },
+          "figma_component_node_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "brand_preferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "colours",
+        "fonts",
+        "visual_character",
+        "figma_file_key"
+      ],
+      "properties": {
+        "colours": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "fonts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "visual_character": {
+          "type": "string"
+        },
+        "figma_file_key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "document_numbering": {
+      "type": "string"
+    },
+    "review_roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
